@@ -17,20 +17,20 @@ export default function SignInPage() {
   }
 
   const inputClass =
-    "w-full bg-zinc-800 border border-zinc-700 text-zinc-100 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder:text-zinc-600 transition-colors";
+    "w-full bg-white border border-[#c8c4be] text-[#1a1a1a] rounded-[8px] px-4 py-2.5 text-sm h-[44px] focus:outline-none focus:ring-2 focus:ring-[#5645d4] focus:border-transparent placeholder:text-[#a4a097] transition-colors";
 
   return (
     <div>
       <div className="text-center mb-8">
-        <h1 className="font-headline text-3xl font-black text-zinc-50 mb-2">Welcome back.</h1>
-        <p className="text-sm text-zinc-500">Sign in to your Prompt Studio account.</p>
+        <h1 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] mb-2 leading-[1.2]">Welcome back.</h1>
+        <p className="text-sm text-[#787671]">Sign in to your Prompt Studio account.</p>
       </div>
 
-      <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6">
+      <div className="rounded-[12px] bg-white border border-[#e5e3df] p-6">
         {/* OAuth */}
         <button
           type="button"
-          className="w-full h-11 flex items-center justify-center gap-3 border border-zinc-700 hover:bg-zinc-800 text-zinc-200 rounded-xl text-sm font-semibold transition-colors mb-5"
+          className="w-full h-[44px] flex items-center justify-center gap-3 border border-[#c8c4be] hover:bg-[#f6f5f4] text-[#1a1a1a] rounded-[8px] text-sm font-medium transition-colors mb-5"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -43,16 +43,16 @@ export default function SignInPage() {
 
         <div className="relative mb-5">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-zinc-800" />
+            <div className="w-full border-t border-[#e5e3df]" />
           </div>
           <div className="relative flex justify-center">
-            <span className="bg-zinc-900 px-3 text-xs text-zinc-500">or continue with email</span>
+            <span className="bg-white px-3 text-xs text-[#a4a097]">or continue with email</span>
           </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-semibold text-[#a4a097] uppercase tracking-[1px] mb-1.5">
               Email
             </label>
             <input
@@ -68,10 +68,10 @@ export default function SignInPage() {
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+              <label className="block text-[11px] font-semibold text-[#a4a097] uppercase tracking-[1px]">
                 Password
               </label>
-              <Link href="/forgot-password" className="text-[11px] text-indigo-400 hover:text-indigo-300 transition-colors">
+              <Link href="/forgot-password" className="text-[11px] text-[#0075de] hover:text-[#005bab] transition-colors">
                 Forgot?
               </Link>
             </div>
@@ -89,16 +89,16 @@ export default function SignInPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-11 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-indigo-600/20"
+            className="w-full h-[44px] bg-[#5645d4] hover:bg-[#4534b3] text-white rounded-[8px] font-medium text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {loading ? "Signing in…" : "Sign In"}
           </button>
         </form>
       </div>
 
-      <p className="text-center text-sm text-zinc-500 mt-6">
+      <p className="text-center text-sm text-[#787671] mt-6">
         Don't have an account?{" "}
-        <Link href="/sign-up" className="text-indigo-400 hover:text-indigo-300 font-semibold transition-colors">
+        <Link href="/sign-up" className="text-[#5645d4] hover:text-[#4534b3] font-medium transition-colors">
           Sign up free
         </Link>
       </p>

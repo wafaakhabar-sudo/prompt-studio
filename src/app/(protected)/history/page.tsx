@@ -13,15 +13,15 @@ const HISTORY = [
   { id: 8, style: "Pencil Sketch", date: "May 8, 2025", time: "12:10 PM", prompt: "A detailed pencil sketch portrait of an elderly fisherman, deeply lined face with weathered skin, expressive eyes full of life experience, loose gestural lines for the clothing, tight crosshatching for shadows, white charcoal highlights, sketchbook paper texture, classical drawing technique" },
 ];
 
-const STYLE_COLORS: Record<string, string> = {
-  "Photorealistic": "bg-rose-950/50 text-rose-300 border-rose-900/40",
-  "Anime": "bg-violet-950/50 text-violet-300 border-violet-900/40",
-  "Oil Painting": "bg-emerald-950/50 text-emerald-300 border-emerald-900/40",
-  "Auto Detect": "bg-zinc-800 text-zinc-300 border-zinc-700",
-  "Watercolor": "bg-pink-950/50 text-pink-300 border-pink-900/40",
-  "Concept Art": "bg-amber-950/50 text-amber-300 border-amber-900/40",
-  "3D Render": "bg-sky-950/50 text-sky-300 border-sky-900/40",
-  "Pencil Sketch": "bg-zinc-800/80 text-zinc-300 border-zinc-700",
+const STYLE_COLORS: Record<string, { bg: string; text: string }> = {
+  "Photorealistic": { bg: "#ffe8d4", text: "#793400" },
+  "Anime":          { bg: "#e6e0f5", text: "#391c57" },
+  "Oil Painting":   { bg: "#d9f3e1", text: "#1a7a2e" },
+  "Auto Detect":    { bg: "#f0eeec", text: "#5d5b54" },
+  "Watercolor":     { bg: "#fde0ec", text: "#a02e6d" },
+  "Concept Art":    { bg: "#fef7d6", text: "#793400" },
+  "3D Render":      { bg: "#dcecfa", text: "#005bab" },
+  "Pencil Sketch":  { bg: "#f0eeec", text: "#5d5b54" },
 };
 
 export default function HistoryPage() {
@@ -38,74 +38,79 @@ export default function HistoryPage() {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-10">
-          <h1 className="font-headline text-4xl font-black text-zinc-50 mb-2">History</h1>
-          <p className="text-zinc-400">All your generated prompts, most recent first.</p>
+          <h1 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] mb-2 leading-[1.2]">History</h1>
+          <p className="text-[#787671]">All your generated prompts, most recent first.</p>
         </div>
 
         {/* List */}
         <div className="space-y-3">
-          {HISTORY.map((h) => (
-            <div
-              key={h.id}
-              className="rounded-2xl bg-zinc-900 border border-zinc-800 p-5 hover:border-zinc-700 transition-colors group"
-            >
-              <div className="flex items-start gap-4">
-                {/* Color dot / gradient block */}
-                <div className="flex-shrink-0 h-12 w-12 rounded-xl bg-gradient-to-br from-indigo-950 to-zinc-900 border border-zinc-800 flex items-center justify-center mt-0.5">
-                  <span className="text-indigo-400 text-lg">✦</span>
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  {/* Meta row */}
-                  <div className="flex flex-wrap items-center gap-2 mb-3">
-                    <span
-                      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-                        STYLE_COLORS[h.style] ?? "bg-zinc-800 text-zinc-300 border-zinc-700"
-                      }`}
-                    >
-                      {h.style}
-                    </span>
-                    <span className="text-[11px] text-zinc-600">
-                      {h.date} · {h.time}
-                    </span>
+          {HISTORY.map((h) => {
+            const colors = STYLE_COLORS[h.style] ?? { bg: "#f0eeec", text: "#5d5b54" };
+            return (
+              <div
+                key={h.id}
+                className="rounded-[12px] bg-white border border-[#e5e3df] p-5 hover:shadow-[rgba(15,15,15,0.08)_0px_4px_12px_0px] transition-shadow group"
+              >
+                <div className="flex items-start gap-4">
+                  {/* Color block */}
+                  <div
+                    className="flex-shrink-0 h-12 w-12 rounded-[12px] flex items-center justify-center mt-0.5"
+                    style={{ backgroundColor: colors.bg }}
+                  >
+                    <span className="text-lg" style={{ color: colors.text }}>✦</span>
                   </div>
 
-                  {/* Prompt text */}
-                  <p className="text-sm text-zinc-300 leading-relaxed font-mono line-clamp-3">
-                    {h.prompt}
-                  </p>
-                </div>
+                  <div className="flex-1 min-w-0">
+                    {/* Meta row */}
+                    <div className="flex flex-wrap items-center gap-2 mb-3">
+                      <span
+                        className="inline-flex items-center rounded-[6px] px-2.5 py-0.5 text-[11px] font-semibold"
+                        style={{ backgroundColor: colors.bg, color: colors.text }}
+                      >
+                        {h.style}
+                      </span>
+                      <span className="text-[11px] text-[#a4a097]">
+                        {h.date} · {h.time}
+                      </span>
+                    </div>
 
-                {/* Copy button */}
-                <button
-                  onClick={() => copy(h.id, h.prompt)}
-                  className="flex-shrink-0 h-8 px-3 rounded-lg border border-zinc-700 text-zinc-500 hover:text-zinc-200 hover:border-zinc-600 text-xs font-medium flex items-center gap-1.5 transition-colors opacity-0 group-hover:opacity-100"
-                  style={{ color: copiedId === h.id ? "#34d399" : undefined }}
-                >
-                  {copiedId === h.id ? (
-                    <>
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                      </svg>
-                      Copy
-                    </>
-                  )}
-                </button>
+                    {/* Prompt text */}
+                    <p className="text-sm text-[#37352f] leading-[1.55] font-mono line-clamp-3">
+                      {h.prompt}
+                    </p>
+                  </div>
+
+                  {/* Copy button */}
+                  <button
+                    onClick={() => copy(h.id, h.prompt)}
+                    className="flex-shrink-0 h-8 px-3 rounded-[6px] border border-[#e5e3df] text-[#787671] hover:text-[#1a1a1a] hover:border-[#c8c4be] text-xs font-medium flex items-center gap-1.5 transition-colors opacity-0 group-hover:opacity-100"
+                    style={{ color: copiedId === h.id ? "#1aae39" : undefined }}
+                  >
+                    {copiedId === h.id ? (
+                      <>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Empty state placeholder for future */}
+        {/* Footer note */}
         <div className="mt-8 text-center">
-          <p className="text-sm text-zinc-600">
+          <p className="text-sm text-[#a4a097]">
             Showing {HISTORY.length} prompts · Pro plan keeps 30-day history
           </p>
         </div>

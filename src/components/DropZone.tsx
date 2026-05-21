@@ -73,20 +73,20 @@ export default function DropZone({ onFileSelect }: DropZoneProps) {
         onDrop={onDrop}
         className={[
           "flex flex-col items-center justify-center gap-3",
-          "w-full max-w-md min-h-48 rounded-xl cursor-pointer",
+          "w-full max-w-md min-h-48 rounded-[12px] cursor-pointer",
           "border-2 border-dashed transition-colors duration-200",
           "select-none outline-none",
-          "focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900",
+          "focus-visible:ring-2 focus-visible:ring-[#5645d4] focus-visible:ring-offset-2 focus-visible:ring-offset-white",
           isDragging
-            ? "border-indigo-400 bg-indigo-950/40"
-            : "border-zinc-600 bg-zinc-800/50 hover:border-zinc-400 hover:bg-zinc-800",
+            ? "border-[#5645d4] bg-[#e6e0f5]/40"
+            : "border-[#e5e3df] bg-[#fafaf9] hover:border-[#c8c4be] hover:bg-[#f6f5f4]",
         ].join(" ")}
       >
         {/* Upload icon */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
           className={`w-10 h-10 transition-colors duration-200 ${
-            isDragging ? "text-indigo-400" : "text-zinc-400"
+            isDragging ? "text-[#5645d4]" : "text-[#a4a097]"
           }`}
           fill="none"
           viewBox="0 0 24 24"
@@ -104,17 +104,17 @@ export default function DropZone({ onFileSelect }: DropZoneProps) {
         <div className="text-center px-4">
           <p
             className={`text-sm font-medium transition-colors duration-200 ${
-              isDragging ? "text-indigo-300" : "text-zinc-200"
+              isDragging ? "text-[#5645d4]" : "text-[#37352f]"
             }`}
           >
             Drop your art image here or click to upload
           </p>
-          <p className="mt-1 text-xs text-zinc-500">JPG, PNG, WebP — max 5 MB</p>
+          <p className="mt-1 text-xs text-[#a4a097]">JPG, PNG, WebP — max 5 MB</p>
         </div>
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-red-400">
+        <p role="alert" className="text-sm text-[#e03131]">
           {error}
         </p>
       )}

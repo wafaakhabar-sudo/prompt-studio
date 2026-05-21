@@ -4,18 +4,17 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="bg-zinc-950 min-h-screen">
+    <div className="bg-white min-h-screen">
       {/* Hero */}
-      <section className="relative px-5 pt-24 pb-20 text-center border-b border-zinc-900 overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_0%,rgba(99,102,241,0.12),transparent)]" />
-        <div className="relative max-w-3xl mx-auto">
-          <p className="text-xs text-indigo-400 uppercase tracking-widest mb-4">About</p>
-          <h1 className="font-headline text-5xl sm:text-6xl font-black text-zinc-50 leading-tight mb-6">
+      <section className="px-5 pt-20 pb-16 text-center border-b border-[#e5e3df]">
+        <div className="max-w-3xl mx-auto">
+          <p className="text-[11px] font-semibold text-[#5645d4] uppercase tracking-[1px] mb-4">About</p>
+          <h1 className="text-5xl sm:text-[56px] font-semibold tracking-[-1px] text-[#1a1a1a] leading-[1.1] mb-6">
             Built for artists,
             <br />
-            <em className="not-italic text-zinc-500">by people who get it.</em>
+            <span className="text-[#787671]">by people who get it.</span>
           </h1>
-          <p className="text-lg text-zinc-400 leading-relaxed">
+          <p className="text-[18px] text-[#5d5b54] leading-[1.5]">
             Prompt Studio exists because crafting the perfect AI art prompt is genuinely hard —
             and your time is better spent creating than wrestling with words.
           </p>
@@ -23,10 +22,10 @@ export default function AboutPage() {
       </section>
 
       {/* Mission */}
-      <section className="px-5 py-20 border-b border-zinc-900">
+      <section className="px-5 py-20 border-b border-[#e5e3df]">
         <div className="max-w-3xl mx-auto">
-          <h2 className="font-headline text-3xl font-black text-zinc-50 mb-6">Our mission</h2>
-          <div className="space-y-4 text-zinc-400 leading-relaxed">
+          <h2 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] mb-6 leading-[1.2]">Our mission</h2>
+          <div className="space-y-4 text-[#5d5b54] leading-[1.55] text-[16px]">
             <p>
               AI art tools are extraordinarily powerful, but the gap between a vague idea and
               a great generation prompt is where most people get stuck. We built Prompt Studio
@@ -44,28 +43,31 @@ export default function AboutPage() {
       </section>
 
       {/* Technology */}
-      <section className="px-5 py-20 border-b border-zinc-900">
+      <section className="px-5 py-20 bg-[#f6f5f4] border-b border-[#e5e3df]">
         <div className="max-w-3xl mx-auto">
-          <h2 className="font-headline text-3xl font-black text-zinc-50 mb-10">How it's built</h2>
+          <h2 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] mb-10 leading-[1.2]">How it's built</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {[
               {
                 name: "Cloudflare AI",
+                bg: "#d9f3e1",
                 desc: "Image analysis runs on Cloudflare's global edge network, giving sub-5-second results without a centralized inference server.",
               },
               {
                 name: "LLaVA 1.5",
+                bg: "#dcecfa",
                 desc: "The Large Language and Vision Assistant model excels at understanding visual content and translating it into rich natural language.",
               },
               {
                 name: "Next.js 16",
+                bg: "#e6e0f5",
                 desc: "The frontend is a fast, server-rendered Next.js application using the App Router, Tailwind CSS v4, and React 19.",
               },
             ].map((t) => (
-              <div key={t.name} className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6">
-                <div className="h-1.5 w-8 rounded-full bg-indigo-600 mb-5" />
-                <h3 className="text-sm font-semibold text-zinc-100 mb-2">{t.name}</h3>
-                <p className="text-sm text-zinc-400 leading-relaxed">{t.desc}</p>
+              <div key={t.name} className="rounded-[12px] p-6" style={{ backgroundColor: t.bg }}>
+                <div className="h-1.5 w-8 rounded-full bg-[#5645d4] mb-5" />
+                <h3 className="text-[18px] font-semibold text-[#37352f] mb-2 leading-[1.4]">{t.name}</h3>
+                <p className="text-sm text-[#5d5b54] leading-[1.55]">{t.desc}</p>
               </div>
             ))}
           </div>
@@ -75,13 +77,13 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="px-5 py-20">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="font-headline text-3xl font-black text-zinc-50 mb-4">
+          <h2 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] mb-4 leading-[1.2]">
             Ready to try it?
           </h2>
-          <p className="text-zinc-500 mb-8">No account required to start. Upload an image and see for yourself.</p>
+          <p className="text-[#787671] mb-8 text-[16px]">No account required to start. Upload an image and see for yourself.</p>
           <a
             href="/studio"
-            className="h-12 px-8 bg-indigo-600 hover:bg-indigo-500 text-white rounded-2xl font-semibold transition-colors inline-flex items-center shadow-lg shadow-indigo-600/20"
+            className="h-[44px] px-[18px] bg-[#5645d4] hover:bg-[#4534b3] text-white rounded-[8px] font-medium text-sm transition-colors inline-flex items-center"
           >
             Open Studio
           </a>

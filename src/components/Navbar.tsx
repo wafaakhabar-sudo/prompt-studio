@@ -13,11 +13,11 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-800/60 bg-zinc-950/80 backdrop-blur-md">
-      <nav className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-50 border-b border-[#e5e3df] bg-white">
+      <nav className="max-w-[1280px] mx-auto px-8 h-16 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 font-semibold text-zinc-50 shrink-0">
-          <span className="text-indigo-400 text-lg leading-none">✦</span>
+        <Link href="/" className="flex items-center gap-2 font-semibold text-[#1a1a1a] shrink-0">
+          <span className="text-[#5645d4] text-lg leading-none">✦</span>
           <span className="tracking-tight">Prompt Studio</span>
         </Link>
 
@@ -27,7 +27,7 @@ export default function Navbar() {
             <Link
               key={l.href}
               href={l.href}
-              className="h-9 px-3 text-sm text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60 rounded-lg transition-colors inline-flex items-center"
+              className="h-9 px-3 text-sm text-[#5d5b54] hover:text-[#1a1a1a] hover:bg-[#f6f5f4] rounded-[8px] transition-colors inline-flex items-center"
             >
               {l.label}
             </Link>
@@ -38,13 +38,13 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           <Link
             href="/sign-in"
-            className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors px-1"
+            className="text-sm text-[#5d5b54] hover:text-[#1a1a1a] transition-colors px-1"
           >
             Sign In
           </Link>
           <Link
             href="/sign-up"
-            className="h-9 px-4 text-sm font-semibold bg-indigo-600 text-white rounded-xl hover:bg-indigo-500 transition-colors inline-flex items-center shadow-md shadow-indigo-600/20"
+            className="h-[38px] px-[18px] text-sm font-medium bg-[#5645d4] text-white rounded-[8px] hover:bg-[#4534b3] transition-colors inline-flex items-center"
           >
             Get Started
           </Link>
@@ -52,7 +52,7 @@ export default function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden p-2 text-zinc-400 hover:text-zinc-100 rounded-lg hover:bg-zinc-800 transition-colors"
+          className="md:hidden p-2 text-[#787671] hover:text-[#1a1a1a] rounded-[8px] hover:bg-[#f6f5f4] transition-colors"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -70,28 +70,28 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-zinc-800 bg-zinc-950 px-5 py-4 space-y-1">
+        <div className="md:hidden border-t border-[#e5e3df] bg-white px-5 py-4 space-y-1">
           {NAV_LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="block px-3 py-2 text-sm text-zinc-300 hover:text-zinc-50 hover:bg-zinc-800 rounded-lg transition-colors"
+              className="block px-3 py-2 text-sm text-[#37352f] hover:text-[#1a1a1a] hover:bg-[#f6f5f4] rounded-[8px] transition-colors"
               onClick={() => setOpen(false)}
             >
               {l.label}
             </Link>
           ))}
-          <div className="pt-3 mt-3 border-t border-zinc-800 flex flex-col gap-2">
+          <div className="pt-3 mt-3 border-t border-[#e5e3df] flex flex-col gap-2">
             <Link
               href="/sign-in"
-              className="block px-3 py-2 text-sm text-zinc-400 hover:text-zinc-100 rounded-lg transition-colors"
+              className="block px-3 py-2 text-sm text-[#5d5b54] hover:text-[#1a1a1a] rounded-[8px] transition-colors"
               onClick={() => setOpen(false)}
             >
               Sign In
             </Link>
             <Link
               href="/sign-up"
-              className="block px-3 py-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 rounded-lg transition-colors"
+              className="block px-3 py-2 text-sm font-medium text-[#5645d4] hover:bg-[#f6f5f4] rounded-[8px] transition-colors"
               onClick={() => setOpen(false)}
             >
               Get Started →

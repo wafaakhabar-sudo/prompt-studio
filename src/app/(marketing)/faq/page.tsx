@@ -45,20 +45,19 @@ const FAQS = [
 
 export default function FAQPage() {
   return (
-    <div className="bg-zinc-950 min-h-screen">
+    <div className="bg-white min-h-screen">
       {/* Header */}
-      <section className="relative px-5 pt-24 pb-20 text-center border-b border-zinc-900 overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_0%,rgba(99,102,241,0.12),transparent)]" />
-        <div className="relative max-w-2xl mx-auto">
-          <p className="text-xs text-indigo-400 uppercase tracking-widest mb-4">FAQ</p>
-          <h1 className="font-headline text-5xl sm:text-6xl font-black text-zinc-50 leading-tight mb-6">
+      <section className="px-5 pt-20 pb-16 text-center border-b border-[#e5e3df]">
+        <div className="max-w-2xl mx-auto">
+          <p className="text-[11px] font-semibold text-[#5645d4] uppercase tracking-[1px] mb-4">FAQ</p>
+          <h1 className="text-5xl sm:text-[56px] font-semibold tracking-[-1px] text-[#1a1a1a] leading-[1.1] mb-6">
             Frequently asked
             <br />
-            <em className="not-italic text-zinc-500">questions.</em>
+            <span className="text-[#787671]">questions.</span>
           </h1>
-          <p className="text-lg text-zinc-400">
+          <p className="text-[18px] text-[#5d5b54] leading-[1.5]">
             Everything you need to know about Prompt Studio. Can't find an answer?{" "}
-            <Link href="/contact" className="text-indigo-400 hover:text-indigo-300 underline underline-offset-4">
+            <Link href="/contact" className="text-[#0075de] hover:text-[#005bab] underline underline-offset-4">
               Contact us
             </Link>.
           </p>
@@ -67,18 +66,18 @@ export default function FAQPage() {
 
       {/* Accordion */}
       <section className="px-5 py-20">
-        <div className="max-w-3xl mx-auto space-y-3">
+        <div className="max-w-3xl mx-auto space-y-px border border-[#e5e3df] rounded-[12px] overflow-hidden">
           {FAQS.map((faq, i) => (
             <details
               key={i}
-              className="group rounded-2xl bg-zinc-900 border border-zinc-800 open:border-zinc-700 transition-colors"
+              className="group bg-white open:bg-[#fafaf9] border-b border-[#e5e3df] last:border-b-0 transition-colors"
             >
               <summary className="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none select-none">
-                <span className="font-semibold text-zinc-100 text-sm leading-relaxed">{faq.q}</span>
-                <span className="flex-shrink-0 h-6 w-6 rounded-full border border-zinc-700 group-open:border-indigo-600 bg-zinc-800 group-open:bg-indigo-600/10 flex items-center justify-center transition-colors">
+                <span className="font-semibold text-[#1a1a1a] text-[18px] leading-[1.4]">{faq.q}</span>
+                <span className="flex-shrink-0 h-6 w-6 rounded-full border border-[#e5e3df] group-open:border-[#5645d4] bg-[#f6f5f4] group-open:bg-[#e6e0f5] flex items-center justify-center transition-colors">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="h-3 w-3 text-zinc-500 group-open:text-indigo-400 group-open:rotate-45 transition-all duration-200"
+                    className="h-3 w-3 text-[#787671] group-open:text-[#5645d4] group-open:rotate-45 transition-all duration-200"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -89,7 +88,7 @@ export default function FAQPage() {
                 </span>
               </summary>
               <div className="px-6 pb-6">
-                <p className="text-sm text-zinc-400 leading-relaxed">{faq.a}</p>
+                <p className="text-sm text-[#5d5b54] leading-[1.55]">{faq.a}</p>
               </div>
             </details>
           ))}
@@ -99,10 +98,10 @@ export default function FAQPage() {
       {/* CTA */}
       <section className="px-5 pb-20">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-zinc-500 text-sm mb-6">Still have a question not answered here?</p>
+          <p className="text-[#787671] text-sm mb-6">Still have a question not answered here?</p>
           <Link
             href="/contact"
-            className="h-11 px-6 border border-zinc-700 hover:bg-zinc-800 text-zinc-300 rounded-xl font-semibold text-sm transition-colors inline-flex items-center"
+            className="h-[44px] px-[18px] border border-[#c8c4be] hover:bg-[#f6f5f4] text-[#1a1a1a] rounded-[8px] font-medium text-sm transition-colors inline-flex items-center"
           >
             Get in touch
           </Link>

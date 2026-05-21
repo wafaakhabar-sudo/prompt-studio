@@ -43,12 +43,12 @@ const SECTIONS = [
 
 export default function TermsPage() {
   return (
-    <div className="bg-zinc-950 min-h-screen">
-      <section className="px-5 pt-24 pb-20 border-b border-zinc-900">
+    <div className="bg-white min-h-screen">
+      <section className="px-5 pt-20 pb-16 border-b border-[#e5e3df]">
         <div className="max-w-3xl mx-auto">
-          <p className="text-xs text-indigo-400 uppercase tracking-widest mb-4">Legal</p>
-          <h1 className="font-headline text-5xl font-black text-zinc-50 mb-4">Terms of Service</h1>
-          <p className="text-sm text-zinc-500">Last updated: January 1, 2025</p>
+          <p className="text-[11px] font-semibold text-[#5645d4] uppercase tracking-[1px] mb-4">Legal</p>
+          <h1 className="text-5xl font-semibold tracking-[-0.5px] text-[#1a1a1a] mb-4 leading-[1.15]">Terms of Service</h1>
+          <p className="text-sm text-[#a4a097]">Last updated: January 1, 2025</p>
         </div>
       </section>
 
@@ -56,8 +56,8 @@ export default function TermsPage() {
         <div className="max-w-3xl mx-auto space-y-10">
           {SECTIONS.map((s) => (
             <div key={s.title}>
-              <h2 className="text-lg font-semibold text-zinc-100 mb-3">{s.title}</h2>
-              <p className="text-zinc-400 leading-relaxed text-sm">{s.body}</p>
+              <h2 className="text-[18px] font-semibold text-[#1a1a1a] mb-3 leading-[1.4]">{s.title}</h2>
+              <p className="text-[#5d5b54] leading-[1.55] text-sm">{s.body}</p>
             </div>
           ))}
         </div>

@@ -12,20 +12,20 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         className={cn(
-          "inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950",
+          "inline-flex items-center justify-center font-medium rounded-[8px] transition-colors duration-150",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5645d4] focus-visible:ring-offset-2",
           "disabled:opacity-40 disabled:pointer-events-none",
           variant === "primary" &&
-            "bg-indigo-600 text-white hover:bg-indigo-500 shadow-lg shadow-indigo-600/20 hover:shadow-indigo-500/30",
+            "bg-[#5645d4] text-white hover:bg-[#4534b3]",
           variant === "secondary" &&
-            "border border-zinc-700 text-zinc-200 hover:bg-zinc-800 hover:border-zinc-600",
+            "border border-[#c8c4be] text-[#1a1a1a] bg-transparent hover:bg-[#f6f5f4]",
           variant === "ghost" &&
-            "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800",
+            "text-[#1a1a1a] bg-transparent hover:bg-[#f6f5f4] rounded-[6px]",
           variant === "danger" &&
-            "bg-red-600 text-white hover:bg-red-500",
+            "bg-[#e03131] text-white hover:bg-red-700",
           size === "sm" && "h-8 px-3 text-xs gap-1.5",
-          size === "md" && "h-10 px-4 text-sm gap-2",
-          size === "lg" && "h-12 px-6 text-base gap-2",
+          size === "md" && "h-[44px] px-[18px] text-sm gap-2",
+          size === "lg" && "h-12 px-6 text-[15px] gap-2",
           className
         )}
         {...props}

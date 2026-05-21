@@ -77,18 +77,18 @@ export default function StudioPage() {
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="mb-10">
-          <h1 className="font-headline text-4xl font-black text-zinc-50 mb-2">Studio</h1>
-          <p className="text-zinc-400">
+          <h1 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] mb-2 leading-[1.2]">Studio</h1>
+          <p className="text-[#787671] text-[16px]">
             Upload an image to generate a detailed AI art prompt.
           </p>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* Drop zone or image preview */}
           {!file ? (
             <DropZone onFileSelect={handleFileSelect} />
           ) : (
-            <div className="relative rounded-2xl overflow-hidden border border-zinc-800 group">
+            <div className="relative rounded-[12px] overflow-hidden border border-[#e5e3df] group">
               <img
                 src={preview!}
                 alt="Selected image"
@@ -96,7 +96,7 @@ export default function StudioPage() {
               />
               <button
                 onClick={reset}
-                className="absolute top-3 right-3 h-8 w-8 rounded-lg bg-zinc-900/80 backdrop-blur-sm border border-zinc-700 text-zinc-400 hover:text-zinc-100 flex items-center justify-center transition-colors"
+                className="absolute top-3 right-3 h-8 w-8 rounded-[8px] bg-white/90 backdrop-blur-sm border border-[#e5e3df] text-[#787671] hover:text-[#1a1a1a] flex items-center justify-center transition-colors"
                 aria-label="Remove image"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -104,7 +104,7 @@ export default function StudioPage() {
                 </svg>
               </button>
               <div className="absolute bottom-3 left-3">
-                <span className="inline-flex items-center rounded-full bg-zinc-900/80 backdrop-blur-sm border border-zinc-700 px-3 py-1 text-xs text-zinc-300">
+                <span className="inline-flex items-center rounded-full bg-white/90 backdrop-blur-sm border border-[#e5e3df] px-3 py-1 text-xs text-[#37352f]">
                   {file.name}
                 </span>
               </div>
@@ -114,13 +114,13 @@ export default function StudioPage() {
           {/* Controls row */}
           <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end">
             <div className="flex-1">
-              <label className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-semibold text-[#a4a097] uppercase tracking-[1px] mb-1.5">
                 Style Preset
               </label>
               <select
                 value={style}
                 onChange={(e) => setStyle(e.target.value)}
-                className="w-full bg-zinc-900 border border-zinc-800 text-zinc-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent cursor-pointer transition-colors"
+                className="w-full bg-white border border-[#c8c4be] text-[#1a1a1a] rounded-[8px] px-4 py-2.5 text-sm h-[44px] focus:outline-none focus:ring-2 focus:ring-[#5645d4] focus:border-transparent cursor-pointer transition-colors"
               >
                 {STYLES.map((s) => (
                   <option key={s.value} value={s.value}>
@@ -133,7 +133,7 @@ export default function StudioPage() {
             <button
               onClick={analyze}
               disabled={!file || loading}
-              className="h-11 px-6 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 shadow-lg shadow-indigo-600/20"
+              className="h-[44px] px-[18px] bg-[#5645d4] hover:bg-[#4534b3] text-white rounded-[8px] font-medium text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
             >
               {loading ? (
                 <>
@@ -156,23 +156,23 @@ export default function StudioPage() {
 
           {/* Error */}
           {error && (
-            <div className="rounded-xl border border-red-900/40 bg-red-950/20 px-4 py-3">
-              <p className="text-sm text-red-400">{error}</p>
+            <div className="rounded-[8px] border border-[#f5c0c0] bg-[#fff5f5] px-4 py-3">
+              <p className="text-sm text-[#e03131]">{error}</p>
             </div>
           )}
 
           {/* Prompt result */}
           {prompt && (
-            <div className="rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden">
-              <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-800">
+            <div className="rounded-[12px] bg-white border border-[#e5e3df] overflow-hidden shadow-[rgba(15,15,15,0.08)_0px_4px_12px_0px]">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-[#e5e3df]">
                 <div className="flex items-center gap-2">
-                  <div className="h-2 w-2 rounded-full bg-indigo-400" />
-                  <span className="text-sm font-semibold text-zinc-300">Generated Prompt</span>
+                  <div className="h-2 w-2 rounded-full bg-[#5645d4]" />
+                  <span className="text-sm font-semibold text-[#37352f]">Generated Prompt</span>
                 </div>
                 <button
                   onClick={copy}
                   className="flex items-center gap-1.5 text-xs transition-colors"
-                  style={{ color: copied ? "#34d399" : "#a1a1aa" }}
+                  style={{ color: copied ? "#1aae39" : "#787671" }}
                 >
                   {copied ? (
                     <>
@@ -192,7 +192,7 @@ export default function StudioPage() {
                 </button>
               </div>
               <div className="px-5 py-5">
-                <p className="text-zinc-200 text-sm leading-relaxed font-mono">{prompt}</p>
+                <p className="text-[#37352f] text-sm leading-[1.55] font-mono">{prompt}</p>
               </div>
             </div>
           )}

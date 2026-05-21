@@ -18,9 +18,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           variant === "primary" &&
             "bg-[#5645d4] text-white hover:bg-[#4534b3]",
           variant === "secondary" &&
-            "border border-[#c8c4be] text-[#1a1a1a] bg-transparent hover:bg-[#f6f5f4]",
+            "border border-[#c8c4be] dark:border-[#3a3835] text-[#1a1a1a] dark:text-[#f0eeec] bg-transparent hover:bg-[#f6f5f4] dark:hover:bg-[#1e1c1a]",
           variant === "ghost" &&
-            "text-[#1a1a1a] bg-transparent hover:bg-[#f6f5f4] rounded-[6px]",
+            "text-[#1a1a1a] dark:text-[#f0eeec] bg-transparent hover:bg-[#f6f5f4] dark:hover:bg-[#1e1c1a] rounded-[6px]",
           variant === "danger" &&
             "bg-[#e03131] text-white hover:bg-red-700",
           size === "sm" && "h-8 px-3 text-xs gap-1.5",

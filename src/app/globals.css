@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #ffffff;
@@ -19,6 +20,21 @@ body {
   font-family: var(--font-inter), Inter, -apple-system, system-ui, 'Segoe UI', Helvetica, sans-serif;
 }
 
+/* Feature card section backgrounds — light */
+[data-feature-color="green"]  { background-color: #d9f3e1; }
+[data-feature-color="blue"]   { background-color: #dcecfa; }
+[data-feature-color="purple"] { background-color: #e6e0f5; }
+
+/* Feature card badge backgrounds */
+[data-feature-badge="green"]  { background-color: #1a7a2e; }
+[data-feature-badge="blue"]   { background-color: #005bab; }
+[data-feature-badge="purple"] { background-color: #391c57; }
+
+/* Feature card section backgrounds — dark */
+.dark [data-feature-color="green"]  { background-color: #1a2e1d; }
+.dark [data-feature-color="blue"]   { background-color: #162038; }
+.dark [data-feature-color="purple"] { background-color: #1e1a30; }
+
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
@@ -32,4 +48,11 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #a4a097;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3a3835;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #4a4845;
 }

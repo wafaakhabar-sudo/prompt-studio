@@ -77,8 +77,8 @@ export default function StudioPage() {
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="mb-10">
-          <h1 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] mb-2 leading-[1.2]">Studio</h1>
-          <p className="text-[#787671] text-[16px]">
+          <h1 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] dark:text-[#f0eeec] mb-2 leading-[1.2]">Studio</h1>
+          <p className="text-[#787671] dark:text-[#7a7773] text-[16px]">
             Upload an image to generate a detailed AI art prompt.
           </p>
         </div>
@@ -88,7 +88,7 @@ export default function StudioPage() {
           {!file ? (
             <DropZone onFileSelect={handleFileSelect} />
           ) : (
-            <div className="relative rounded-[12px] overflow-hidden border border-[#e5e3df] group">
+            <div className="relative rounded-[12px] overflow-hidden border border-[#e5e3df] dark:border-[#2a2827] group">
               <img
                 src={preview!}
                 alt="Selected image"
@@ -96,7 +96,7 @@ export default function StudioPage() {
               />
               <button
                 onClick={reset}
-                className="absolute top-3 right-3 h-8 w-8 rounded-[8px] bg-white/90 backdrop-blur-sm border border-[#e5e3df] text-[#787671] hover:text-[#1a1a1a] flex items-center justify-center transition-colors"
+                className="absolute top-3 right-3 h-8 w-8 rounded-[8px] bg-white/90 dark:bg-[#111111]/90 backdrop-blur-sm border border-[#e5e3df] dark:border-[#2a2827] text-[#787671] dark:text-[#7a7773] hover:text-[#1a1a1a] dark:hover:text-[#f0eeec] flex items-center justify-center transition-colors"
                 aria-label="Remove image"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -104,7 +104,7 @@ export default function StudioPage() {
                 </svg>
               </button>
               <div className="absolute bottom-3 left-3">
-                <span className="inline-flex items-center rounded-full bg-white/90 backdrop-blur-sm border border-[#e5e3df] px-3 py-1 text-xs text-[#37352f]">
+                <span className="inline-flex items-center rounded-full bg-white/90 dark:bg-[#111111]/90 backdrop-blur-sm border border-[#e5e3df] dark:border-[#2a2827] px-3 py-1 text-xs text-[#37352f] dark:text-[#e0dedb]">
                   {file.name}
                 </span>
               </div>
@@ -114,13 +114,13 @@ export default function StudioPage() {
           {/* Controls row */}
           <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-end">
             <div className="flex-1">
-              <label className="block text-[11px] font-semibold text-[#a4a097] uppercase tracking-[1px] mb-1.5">
+              <label className="block text-[11px] font-semibold text-[#a4a097] dark:text-[#5d5a57] uppercase tracking-[1px] mb-1.5">
                 Style Preset
               </label>
               <select
                 value={style}
                 onChange={(e) => setStyle(e.target.value)}
-                className="w-full bg-white border border-[#c8c4be] text-[#1a1a1a] rounded-[8px] px-4 py-2.5 text-sm h-[44px] focus:outline-none focus:ring-2 focus:ring-[#5645d4] focus:border-transparent cursor-pointer transition-colors"
+                className="w-full bg-white dark:bg-[#161616] border border-[#c8c4be] dark:border-[#3a3835] text-[#1a1a1a] dark:text-[#f0eeec] rounded-[8px] px-4 py-2.5 text-sm h-[44px] focus:outline-none focus:ring-2 focus:ring-[#5645d4] focus:border-transparent cursor-pointer transition-colors"
               >
                 {STYLES.map((s) => (
                   <option key={s.value} value={s.value}>
@@ -156,43 +156,46 @@ export default function StudioPage() {
 
           {/* Error */}
           {error && (
-            <div className="rounded-[8px] border border-[#f5c0c0] bg-[#fff5f5] px-4 py-3">
+            <div className="rounded-[8px] border border-[#f5c0c0] dark:border-[#5a2020] bg-[#fff5f5] dark:bg-[#2a1515] px-4 py-3">
               <p className="text-sm text-[#e03131]">{error}</p>
             </div>
           )}
 
           {/* Prompt result */}
           {prompt && (
-            <div className="rounded-[12px] bg-white border border-[#e5e3df] overflow-hidden shadow-[rgba(15,15,15,0.08)_0px_4px_12px_0px]">
-              <div className="flex items-center justify-between px-5 py-4 border-b border-[#e5e3df]">
+            <div className="rounded-[12px] bg-white dark:bg-[#161616] border border-[#e5e3df] dark:border-[#2a2827] overflow-hidden shadow-[rgba(15,15,15,0.08)_0px_4px_12px_0px]">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-[#e5e3df] dark:border-[#2a2827]">
                 <div className="flex items-center gap-2">
                   <div className="h-2 w-2 rounded-full bg-[#5645d4]" />
-                  <span className="text-sm font-semibold text-[#37352f]">Generated Prompt</span>
+                  <span className="text-sm font-semibold text-[#37352f] dark:text-[#e0dedb]">Generated Prompt</span>
                 </div>
                 <button
                   onClick={copy}
                   className="flex items-center gap-1.5 text-xs transition-colors"
-                  style={{ color: copied ? "#1aae39" : "#787671" }}
+                  style={{ color: copied ? "#1aae39" : undefined }}
+                  aria-label="Copy prompt"
                 >
-                  {copied ? (
-                    <>
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                      Copied!
-                    </>
-                  ) : (
-                    <>
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                      </svg>
-                      Copy prompt
-                    </>
-                  )}
+                  <span className={copied ? "text-[#1aae39]" : "text-[#787671] dark:text-[#7a7773]"}>
+                    {copied ? (
+                      <span className="flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                        Copied!
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                        Copy prompt
+                      </span>
+                    )}
+                  </span>
                 </button>
               </div>
               <div className="px-5 py-5">
-                <p className="text-[#37352f] text-sm leading-[1.55] font-mono">{prompt}</p>
+                <p className="text-[#37352f] dark:text-[#e0dedb] text-sm leading-[1.55] font-mono">{prompt}</p>
               </div>
             </div>
           )}

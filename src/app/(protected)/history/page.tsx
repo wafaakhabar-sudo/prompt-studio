@@ -38,8 +38,8 @@ export default function HistoryPage() {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-10">
-          <h1 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] mb-2 leading-[1.2]">History</h1>
-          <p className="text-[#787671]">All your generated prompts, most recent first.</p>
+          <h1 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] dark:text-[#f0eeec] mb-2 leading-[1.2]">History</h1>
+          <p className="text-[#787671] dark:text-[#7a7773]">All your generated prompts, most recent first.</p>
         </div>
 
         {/* List */}
@@ -49,7 +49,7 @@ export default function HistoryPage() {
             return (
               <div
                 key={h.id}
-                className="rounded-[12px] bg-white border border-[#e5e3df] p-5 hover:shadow-[rgba(15,15,15,0.08)_0px_4px_12px_0px] transition-shadow group"
+                className="rounded-[12px] bg-white dark:bg-[#161616] border border-[#e5e3df] dark:border-[#2a2827] p-5 hover:shadow-[rgba(15,15,15,0.08)_0px_4px_12px_0px] transition-shadow group"
               >
                 <div className="flex items-start gap-4">
                   {/* Color block */}
@@ -69,13 +69,13 @@ export default function HistoryPage() {
                       >
                         {h.style}
                       </span>
-                      <span className="text-[11px] text-[#a4a097]">
+                      <span className="text-[11px] text-[#a4a097] dark:text-[#5d5a57]">
                         {h.date} · {h.time}
                       </span>
                     </div>
 
                     {/* Prompt text */}
-                    <p className="text-sm text-[#37352f] leading-[1.55] font-mono line-clamp-3">
+                    <p className="text-sm text-[#37352f] dark:text-[#e0dedb] leading-[1.55] font-mono line-clamp-3">
                       {h.prompt}
                     </p>
                   </div>
@@ -83,7 +83,7 @@ export default function HistoryPage() {
                   {/* Copy button */}
                   <button
                     onClick={() => copy(h.id, h.prompt)}
-                    className="flex-shrink-0 h-8 px-3 rounded-[6px] border border-[#e5e3df] text-[#787671] hover:text-[#1a1a1a] hover:border-[#c8c4be] text-xs font-medium flex items-center gap-1.5 transition-colors opacity-0 group-hover:opacity-100"
+                    className="flex-shrink-0 h-8 px-3 rounded-[6px] border border-[#e5e3df] dark:border-[#2a2827] text-[#787671] dark:text-[#7a7773] hover:text-[#1a1a1a] dark:hover:text-[#f0eeec] hover:border-[#c8c4be] dark:hover:border-[#3a3835] text-xs font-medium flex items-center gap-1.5 transition-colors opacity-0 group-hover:opacity-100"
                     style={{ color: copiedId === h.id ? "#1aae39" : undefined }}
                   >
                     {copiedId === h.id ? (
@@ -110,7 +110,7 @@ export default function HistoryPage() {
 
         {/* Footer note */}
         <div className="mt-8 text-center">
-          <p className="text-sm text-[#a4a097]">
+          <p className="text-sm text-[#a4a097] dark:text-[#5d5a57]">
             Showing {HISTORY.length} prompts · Pro plan keeps 30-day history
           </p>
         </div>

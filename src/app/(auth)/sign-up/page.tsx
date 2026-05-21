@@ -20,22 +20,22 @@ export default function SignUpPage() {
   }
 
   const inputClass =
-    "w-full bg-white border border-[#c8c4be] text-[#1a1a1a] rounded-[8px] px-4 py-2.5 text-sm h-[44px] focus:outline-none focus:ring-2 focus:ring-[#5645d4] focus:border-transparent placeholder:text-[#a4a097] transition-colors";
+    "w-full bg-white dark:bg-[#1a1a1a] border border-[#c8c4be] dark:border-[#3a3835] text-[#1a1a1a] dark:text-[#f0eeec] rounded-[8px] px-4 py-2.5 text-sm h-[44px] focus:outline-none focus:ring-2 focus:ring-[#5645d4] focus:border-transparent placeholder:text-[#a4a097] dark:placeholder:text-[#5d5a57] transition-colors";
 
   return (
     <div>
       <div className="text-center mb-8">
-        <h1 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] mb-2 leading-[1.2]">Start for free.</h1>
-        <p className="text-sm text-[#787671]">
+        <h1 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] dark:text-[#f0eeec] mb-2 leading-[1.2]">Start for free.</h1>
+        <p className="text-sm text-[#787671] dark:text-[#7a7773]">
           Create your Prompt Studio account — no credit card required.
         </p>
       </div>
 
-      <div className="rounded-[12px] bg-white border border-[#e5e3df] p-6">
+      <div className="rounded-[12px] bg-white dark:bg-[#161616] border border-[#e5e3df] dark:border-[#2a2827] p-6">
         {/* OAuth */}
         <button
           type="button"
-          className="w-full h-[44px] flex items-center justify-center gap-3 border border-[#c8c4be] hover:bg-[#f6f5f4] text-[#1a1a1a] rounded-[8px] text-sm font-medium transition-colors mb-5"
+          className="w-full h-[44px] flex items-center justify-center gap-3 border border-[#c8c4be] dark:border-[#3a3835] hover:bg-[#f6f5f4] dark:hover:bg-[#1e1c1a] text-[#1a1a1a] dark:text-[#f0eeec] rounded-[8px] text-sm font-medium transition-colors mb-5"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -48,16 +48,16 @@ export default function SignUpPage() {
 
         <div className="relative mb-5">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-[#e5e3df]" />
+            <div className="w-full border-t border-[#e5e3df] dark:border-[#2a2827]" />
           </div>
           <div className="relative flex justify-center">
-            <span className="bg-white px-3 text-xs text-[#a4a097]">or sign up with email</span>
+            <span className="bg-white dark:bg-[#161616] px-3 text-xs text-[#a4a097] dark:text-[#5d5a57]">or sign up with email</span>
           </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-[11px] font-semibold text-[#a4a097] uppercase tracking-[1px] mb-1.5">
+            <label className="block text-[11px] font-semibold text-[#a4a097] dark:text-[#5d5a57] uppercase tracking-[1px] mb-1.5">
               Full Name
             </label>
             <input
@@ -72,7 +72,7 @@ export default function SignUpPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#a4a097] uppercase tracking-[1px] mb-1.5">
+            <label className="block text-[11px] font-semibold text-[#a4a097] dark:text-[#5d5a57] uppercase tracking-[1px] mb-1.5">
               Email
             </label>
             <input
@@ -87,7 +87,7 @@ export default function SignUpPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#a4a097] uppercase tracking-[1px] mb-1.5">
+            <label className="block text-[11px] font-semibold text-[#a4a097] dark:text-[#5d5a57] uppercase tracking-[1px] mb-1.5">
               Password
             </label>
             <input
@@ -111,15 +111,15 @@ export default function SignUpPage() {
           </button>
         </form>
 
-        <p className="text-[11px] text-[#a4a097] text-center mt-4 leading-relaxed">
+        <p className="text-[11px] text-[#a4a097] dark:text-[#5d5a57] text-center mt-4 leading-relaxed">
           By signing up, you agree to our{" "}
-          <Link href="/terms" className="text-[#787671] hover:text-[#37352f] underline underline-offset-2">Terms</Link>
+          <Link href="/terms" className="text-[#787671] dark:text-[#7a7773] hover:text-[#37352f] dark:hover:text-[#e0dedb] underline underline-offset-2">Terms</Link>
           {" "}and{" "}
-          <Link href="/privacy" className="text-[#787671] hover:text-[#37352f] underline underline-offset-2">Privacy Policy</Link>.
+          <Link href="/privacy" className="text-[#787671] dark:text-[#7a7773] hover:text-[#37352f] dark:hover:text-[#e0dedb] underline underline-offset-2">Privacy Policy</Link>.
         </p>
       </div>
 
-      <p className="text-center text-sm text-[#787671] mt-6">
+      <p className="text-center text-sm text-[#787671] dark:text-[#7a7773] mt-6">
         Already have an account?{" "}
         <Link href="/sign-in" className="text-[#5645d4] hover:text-[#4534b3] font-medium transition-colors">
           Sign in

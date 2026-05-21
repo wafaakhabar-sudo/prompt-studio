@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-white">
+    <div className="flex flex-col min-h-screen bg-white dark:bg-[#111111]">
       <Navbar />
 
       {/* ── Hero (navy band) ── */}
@@ -79,13 +79,13 @@ export default function Home() {
       </section>
 
       {/* ── Features (pastel cards) ── */}
-      <section className="px-5 py-24 bg-white border-t border-[#e5e3df]">
+      <section className="px-5 py-24 bg-white dark:bg-[#111111] border-t border-[#e5e3df] dark:border-[#2a2827]">
         <div className="max-w-[1280px] mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.5px] text-[#1a1a1a] leading-[1.2]">
+            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.5px] text-[#1a1a1a] dark:text-[#f0eeec] leading-[1.2]">
               Everything you need
               <br />
-              <span className="text-[#787671]">to prompt like a pro.</span>
+              <span className="text-[#787671] dark:text-[#7a7773]">to prompt like a pro.</span>
             </h2>
           </div>
 
@@ -93,22 +93,22 @@ export default function Home() {
             {[
               {
                 badge: "01",
-                bg: "#d9f3e1",
-                textColor: "#1a7a2e",
+                colorKey: "green",
+                badgeColor: "#1a7a2e",
                 title: "Style-aware analysis",
                 desc: "Choose from Photorealistic, Anime, Oil Painting, Watercolor, and more. The AI adapts the prompt to match your intended output style.",
               },
               {
                 badge: "02",
-                bg: "#dcecfa",
-                textColor: "#005bab",
+                colorKey: "blue",
+                badgeColor: "#005bab",
                 title: "Instant results",
                 desc: "LLaVA 1.5 running on Cloudflare's global edge network delivers your prompt in under 5 seconds — no queue, no waiting.",
               },
               {
                 badge: "03",
-                bg: "#e6e0f5",
-                textColor: "#391c57",
+                colorKey: "purple",
+                badgeColor: "#391c57",
                 title: "Copy-ready prompts",
                 desc: "Output covers subject, style, palette, mood, lighting, composition, and quality tags — formatted for any AI art tool, ready to paste.",
               },
@@ -116,16 +116,16 @@ export default function Home() {
               <div
                 key={f.badge}
                 className="rounded-[12px] p-8"
-                style={{ backgroundColor: f.bg }}
+                data-feature-color={f.colorKey}
               >
                 <div
-                  className="h-9 w-9 rounded-[8px] flex items-center justify-center mb-6 font-semibold text-xs"
-                  style={{ backgroundColor: f.textColor, color: "#ffffff" }}
+                  className="h-9 w-9 rounded-[8px] flex items-center justify-center mb-6 font-semibold text-xs text-white"
+                  data-feature-badge={f.colorKey}
                 >
                   {f.badge}
                 </div>
-                <h3 className="text-[22px] font-semibold text-[#37352f] mb-3 leading-[1.3]">{f.title}</h3>
-                <p className="text-sm text-[#5d5b54] leading-[1.55]">{f.desc}</p>
+                <h3 className="text-[22px] font-semibold text-[#37352f] dark:text-[#e0dedb] mb-3 leading-[1.3]">{f.title}</h3>
+                <p className="text-sm text-[#5d5b54] dark:text-[#9a9791] leading-[1.55]">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -133,13 +133,13 @@ export default function Home() {
       </section>
 
       {/* ── How It Works ── */}
-      <section className="px-5 py-24 bg-[#f6f5f4] border-t border-[#e5e3df]">
+      <section className="px-5 py-24 bg-[#f6f5f4] dark:bg-[#1a1a1a] border-t border-[#e5e3df] dark:border-[#2a2827]">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.5px] text-[#1a1a1a] leading-[1.2]">
+            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.5px] text-[#1a1a1a] dark:text-[#f0eeec] leading-[1.2]">
               Three steps.
               <br />
-              <span className="text-[#787671]">One great prompt.</span>
+              <span className="text-[#787671] dark:text-[#7a7773]">One great prompt.</span>
             </h2>
           </div>
 
@@ -161,13 +161,13 @@ export default function Home() {
                 desc: "Get a complete prompt covering subject, style, palette, lighting, composition, and quality tags. Ready to paste.",
               },
             ].map((s) => (
-              <div key={s.n} className="rounded-[12px] bg-white border border-[#e5e3df] p-8 flex gap-6 items-start">
+              <div key={s.n} className="rounded-[12px] bg-white dark:bg-[#161616] border border-[#e5e3df] dark:border-[#2a2827] p-8 flex gap-6 items-start">
                 <div className="flex-shrink-0 h-12 w-12 rounded-[12px] bg-[#5645d4] flex items-center justify-center">
                   <span className="text-white text-xl font-semibold">{s.n}</span>
                 </div>
                 <div>
-                  <h3 className="text-[22px] font-semibold text-[#1a1a1a] mb-2 leading-[1.3]">{s.title}</h3>
-                  <p className="text-[#5d5b54] leading-[1.55]">{s.desc}</p>
+                  <h3 className="text-[22px] font-semibold text-[#1a1a1a] dark:text-[#f0eeec] mb-2 leading-[1.3]">{s.title}</h3>
+                  <p className="text-[#5d5b54] dark:text-[#9a9791] leading-[1.55]">{s.desc}</p>
                 </div>
               </div>
             ))}
@@ -176,15 +176,15 @@ export default function Home() {
       </section>
 
       {/* ── CTA banner ── */}
-      <section className="px-5 py-24 bg-white border-t border-[#e5e3df]">
+      <section className="px-5 py-24 bg-white dark:bg-[#111111] border-t border-[#e5e3df] dark:border-[#2a2827]">
         <div className="max-w-[1280px] mx-auto">
-          <div className="rounded-[16px] bg-[#f6f5f4] px-10 py-20 text-center">
-            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.5px] text-[#1a1a1a] leading-[1.15] mb-4">
+          <div className="rounded-[16px] bg-[#f6f5f4] dark:bg-[#1a1a1a] px-10 py-20 text-center">
+            <h2 className="text-4xl sm:text-5xl font-semibold tracking-[-0.5px] text-[#1a1a1a] dark:text-[#f0eeec] leading-[1.15] mb-4">
               Start generating
               <br />
               better prompts today.
             </h2>
-            <p className="text-[#787671] mb-10 text-[18px]">
+            <p className="text-[#787671] dark:text-[#7a7773] mb-10 text-[18px]">
               Free tier includes 5 analyses per day. No credit card required.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -196,7 +196,7 @@ export default function Home() {
               </Link>
               <Link
                 href="/pricing"
-                className="h-[44px] px-[18px] border border-[#c8c4be] text-[#1a1a1a] hover:bg-white rounded-[8px] font-medium text-sm transition-colors inline-flex items-center"
+                className="h-[44px] px-[18px] border border-[#c8c4be] dark:border-[#3a3835] text-[#1a1a1a] dark:text-[#f0eeec] hover:bg-white dark:hover:bg-[#161616] rounded-[8px] font-medium text-sm transition-colors inline-flex items-center"
               >
                 View pricing
               </Link>

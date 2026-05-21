@@ -43,12 +43,12 @@ const SECTIONS = [
 
 export default function TermsPage() {
   return (
-    <div className="bg-white min-h-screen">
-      <section className="px-5 pt-20 pb-16 border-b border-[#e5e3df]">
+    <div className="bg-white dark:bg-[#111111] min-h-screen">
+      <section className="px-5 pt-20 pb-16 border-b border-[#e5e3df] dark:border-[#2a2827]">
         <div className="max-w-3xl mx-auto">
           <p className="text-[11px] font-semibold text-[#5645d4] uppercase tracking-[1px] mb-4">Legal</p>
-          <h1 className="text-5xl font-semibold tracking-[-0.5px] text-[#1a1a1a] mb-4 leading-[1.15]">Terms of Service</h1>
-          <p className="text-sm text-[#a4a097]">Last updated: January 1, 2025</p>
+          <h1 className="text-5xl font-semibold tracking-[-0.5px] text-[#1a1a1a] dark:text-[#f0eeec] mb-4 leading-[1.15]">Terms of Service</h1>
+          <p className="text-sm text-[#a4a097] dark:text-[#5d5a57]">Last updated: January 1, 2025</p>
         </div>
       </section>
 
@@ -56,8 +56,8 @@ export default function TermsPage() {
         <div className="max-w-3xl mx-auto space-y-10">
           {SECTIONS.map((s) => (
             <div key={s.title}>
-              <h2 className="text-[18px] font-semibold text-[#1a1a1a] mb-3 leading-[1.4]">{s.title}</h2>
-              <p className="text-[#5d5b54] leading-[1.55] text-sm">{s.body}</p>
+              <h2 className="text-[18px] font-semibold text-[#1a1a1a] dark:text-[#f0eeec] mb-3 leading-[1.4]">{s.title}</h2>
+              <p className="text-[#5d5b54] dark:text-[#9a9791] leading-[1.55] text-sm">{s.body}</p>
             </div>
           ))}
         </div>

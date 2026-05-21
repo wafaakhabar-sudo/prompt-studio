@@ -48,10 +48,10 @@ export default function DashboardPage() {
         {/* Welcome row */}
         <div className="flex items-start justify-between mb-10 gap-4">
           <div>
-            <h1 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] mb-1 leading-[1.2]">
+            <h1 className="text-[36px] font-semibold tracking-[-0.5px] text-[#1a1a1a] dark:text-[#f0eeec] mb-1 leading-[1.2]">
               Welcome back.
             </h1>
-            <p className="text-[#787671]">Here's your Prompt Studio activity.</p>
+            <p className="text-[#787671] dark:text-[#7a7773]">Here&apos;s your Prompt Studio activity.</p>
           </div>
           <Link
             href="/studio"
@@ -67,11 +67,11 @@ export default function DashboardPage() {
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
           {STATS.map((s) => (
-            <div key={s.label} className="rounded-[12px] bg-white border border-[#e5e3df] p-5">
-              <p className="text-xs text-[#a4a097] mb-2">{s.label}</p>
-              <p className="text-3xl font-semibold text-[#1a1a1a] tracking-[-0.5px]">
+            <div key={s.label} className="rounded-[12px] bg-white dark:bg-[#161616] border border-[#e5e3df] dark:border-[#2a2827] p-5">
+              <p className="text-xs text-[#a4a097] dark:text-[#5d5a57] mb-2">{s.label}</p>
+              <p className="text-3xl font-semibold text-[#1a1a1a] dark:text-[#f0eeec] tracking-[-0.5px]">
                 {s.value}
-                {s.suffix && <span className="text-lg text-[#787671] font-normal">{s.suffix}</span>}
+                {s.suffix && <span className="text-lg text-[#787671] dark:text-[#7a7773] font-normal">{s.suffix}</span>}
               </p>
             </div>
           ))}
@@ -80,7 +80,7 @@ export default function DashboardPage() {
         {/* Recent prompts */}
         <div>
           <div className="flex items-center justify-between mb-5">
-            <h2 className="text-[18px] font-semibold text-[#1a1a1a] leading-[1.4]">Recent Prompts</h2>
+            <h2 className="text-[18px] font-semibold text-[#1a1a1a] dark:text-[#f0eeec] leading-[1.4]">Recent Prompts</h2>
             <Link
               href="/history"
               className="text-sm text-[#0075de] hover:text-[#005bab] transition-colors"
@@ -93,7 +93,7 @@ export default function DashboardPage() {
             {RECENT.map((r) => (
               <div
                 key={r.id}
-                className="rounded-[12px] bg-white border border-[#e5e3df] p-4 flex items-start gap-4 hover:shadow-[rgba(15,15,15,0.08)_0px_4px_12px_0px] transition-shadow"
+                className="rounded-[12px] bg-white dark:bg-[#161616] border border-[#e5e3df] dark:border-[#2a2827] p-4 flex items-start gap-4 hover:shadow-[rgba(15,15,15,0.08)_0px_4px_12px_0px] transition-shadow"
               >
                 <div className="flex-shrink-0 h-10 w-10 rounded-[8px] flex items-center justify-center" style={{ backgroundColor: r.styleBg }}>
                   <span className="text-base" style={{ color: r.styleText }}>✦</span>
@@ -106,9 +106,9 @@ export default function DashboardPage() {
                     >
                       {r.style}
                     </span>
-                    <span className="text-[11px] text-[#a4a097]">{r.date}</span>
+                    <span className="text-[11px] text-[#a4a097] dark:text-[#5d5a57]">{r.date}</span>
                   </div>
-                  <p className="text-sm text-[#37352f] leading-[1.55] line-clamp-2 font-mono">
+                  <p className="text-sm text-[#37352f] dark:text-[#e0dedb] leading-[1.55] line-clamp-2 font-mono">
                     {r.prompt}
                   </p>
                 </div>
@@ -127,14 +127,14 @@ export default function DashboardPage() {
             <Link
               key={q.href}
               href={q.href}
-              className="rounded-[12px] bg-white border border-[#e5e3df] p-5 hover:shadow-[rgba(15,15,15,0.08)_0px_4px_12px_0px] transition-shadow flex items-center gap-4"
+              className="rounded-[12px] bg-white dark:bg-[#161616] border border-[#e5e3df] dark:border-[#2a2827] p-5 hover:shadow-[rgba(15,15,15,0.08)_0px_4px_12px_0px] transition-shadow flex items-center gap-4"
             >
               <div className="h-10 w-10 rounded-[8px] flex items-center justify-center text-xl flex-shrink-0" style={{ backgroundColor: q.bg }}>
                 {q.icon}
               </div>
               <div>
-                <p className="text-sm font-semibold text-[#1a1a1a]">{q.label}</p>
-                <p className="text-xs text-[#787671]">{q.desc}</p>
+                <p className="text-sm font-semibold text-[#1a1a1a] dark:text-[#f0eeec]">{q.label}</p>
+                <p className="text-xs text-[#787671] dark:text-[#7a7773]">{q.desc}</p>
               </div>
             </Link>
           ))}

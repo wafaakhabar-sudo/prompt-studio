@@ -45,18 +45,18 @@ const FAQS = [
 
 export default function FAQPage() {
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-white dark:bg-[#111111] min-h-screen">
       {/* Header */}
-      <section className="px-5 pt-20 pb-16 text-center border-b border-[#e5e3df]">
+      <section className="px-5 pt-20 pb-16 text-center border-b border-[#e5e3df] dark:border-[#2a2827]">
         <div className="max-w-2xl mx-auto">
           <p className="text-[11px] font-semibold text-[#5645d4] uppercase tracking-[1px] mb-4">FAQ</p>
-          <h1 className="text-5xl sm:text-[56px] font-semibold tracking-[-1px] text-[#1a1a1a] leading-[1.1] mb-6">
+          <h1 className="text-5xl sm:text-[56px] font-semibold tracking-[-1px] text-[#1a1a1a] dark:text-[#f0eeec] leading-[1.1] mb-6">
             Frequently asked
             <br />
-            <span className="text-[#787671]">questions.</span>
+            <span className="text-[#787671] dark:text-[#7a7773]">questions.</span>
           </h1>
-          <p className="text-[18px] text-[#5d5b54] leading-[1.5]">
-            Everything you need to know about Prompt Studio. Can't find an answer?{" "}
+          <p className="text-[18px] text-[#5d5b54] dark:text-[#9a9791] leading-[1.5]">
+            Everything you need to know about Prompt Studio. Can&apos;t find an answer?{" "}
             <Link href="/contact" className="text-[#0075de] hover:text-[#005bab] underline underline-offset-4">
               Contact us
             </Link>.
@@ -66,18 +66,18 @@ export default function FAQPage() {
 
       {/* Accordion */}
       <section className="px-5 py-20">
-        <div className="max-w-3xl mx-auto space-y-px border border-[#e5e3df] rounded-[12px] overflow-hidden">
+        <div className="max-w-3xl mx-auto space-y-px border border-[#e5e3df] dark:border-[#2a2827] rounded-[12px] overflow-hidden">
           {FAQS.map((faq, i) => (
             <details
               key={i}
-              className="group bg-white open:bg-[#fafaf9] border-b border-[#e5e3df] last:border-b-0 transition-colors"
+              className="group bg-white dark:bg-[#161616] open:bg-[#fafaf9] dark:open:bg-[#1a1a1a] border-b border-[#e5e3df] dark:border-[#2a2827] last:border-b-0 transition-colors"
             >
               <summary className="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none select-none">
-                <span className="font-semibold text-[#1a1a1a] text-[18px] leading-[1.4]">{faq.q}</span>
-                <span className="flex-shrink-0 h-6 w-6 rounded-full border border-[#e5e3df] group-open:border-[#5645d4] bg-[#f6f5f4] group-open:bg-[#e6e0f5] flex items-center justify-center transition-colors">
+                <span className="font-semibold text-[#1a1a1a] dark:text-[#f0eeec] text-[18px] leading-[1.4]">{faq.q}</span>
+                <span className="flex-shrink-0 h-6 w-6 rounded-full border border-[#e5e3df] dark:border-[#2a2827] group-open:border-[#5645d4] bg-[#f6f5f4] dark:bg-[#1e1c1a] group-open:bg-[#e6e0f5] dark:group-open:bg-[#1e1a30] flex items-center justify-center transition-colors">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="h-3 w-3 text-[#787671] group-open:text-[#5645d4] group-open:rotate-45 transition-all duration-200"
+                    className="h-3 w-3 text-[#787671] dark:text-[#7a7773] group-open:text-[#5645d4] group-open:rotate-45 transition-all duration-200"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -88,7 +88,7 @@ export default function FAQPage() {
                 </span>
               </summary>
               <div className="px-6 pb-6">
-                <p className="text-sm text-[#5d5b54] leading-[1.55]">{faq.a}</p>
+                <p className="text-sm text-[#5d5b54] dark:text-[#9a9791] leading-[1.55]">{faq.a}</p>
               </div>
             </details>
           ))}
@@ -98,10 +98,10 @@ export default function FAQPage() {
       {/* CTA */}
       <section className="px-5 pb-20">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-[#787671] text-sm mb-6">Still have a question not answered here?</p>
+          <p className="text-[#787671] dark:text-[#7a7773] text-sm mb-6">Still have a question not answered here?</p>
           <Link
             href="/contact"
-            className="h-[44px] px-[18px] border border-[#c8c4be] hover:bg-[#f6f5f4] text-[#1a1a1a] rounded-[8px] font-medium text-sm transition-colors inline-flex items-center"
+            className="h-[44px] px-[18px] border border-[#c8c4be] dark:border-[#3a3835] hover:bg-[#f6f5f4] dark:hover:bg-[#1e1c1a] text-[#1a1a1a] dark:text-[#f0eeec] rounded-[8px] font-medium text-sm transition-colors inline-flex items-center"
           >
             Get in touch
           </Link>

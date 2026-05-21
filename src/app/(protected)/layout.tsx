@@ -8,12 +8,12 @@ const APP_NAV = [
 
 export default function ProtectedLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#f6f5f4] flex flex-col">
+    <div className="min-h-screen bg-[#f6f5f4] dark:bg-[#1a1a1a] flex flex-col">
       {/* App shell top bar */}
-      <header className="border-b border-[#e5e3df] bg-white sticky top-0 z-40">
+      <header className="border-b border-[#e5e3df] dark:border-[#2a2827] bg-white dark:bg-[#111111] sticky top-0 z-40">
         <div className="max-w-[1280px] mx-auto px-8 h-14 flex items-center justify-between">
           <div className="flex items-center gap-1">
-            <Link href="/" className="flex items-center gap-2 font-semibold text-[#1a1a1a] text-sm mr-4 shrink-0">
+            <Link href="/" className="flex items-center gap-2 font-semibold text-[#1a1a1a] dark:text-[#f0eeec] text-sm mr-4 shrink-0">
               <span className="text-[#5645d4]">✦</span>
               <span className="hidden sm:block">Prompt Studio</span>
             </Link>
@@ -22,7 +22,7 @@ export default function ProtectedLayout({ children }: { children: React.ReactNod
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="h-8 px-3 text-sm text-[#5d5b54] hover:text-[#1a1a1a] hover:bg-[#f6f5f4] rounded-[6px] transition-colors inline-flex items-center"
+                  className="h-8 px-3 text-sm text-[#5d5b54] dark:text-[#9a9791] hover:text-[#1a1a1a] dark:hover:text-[#f0eeec] hover:bg-[#f6f5f4] dark:hover:bg-[#1e1c1a] rounded-[6px] transition-colors inline-flex items-center"
                 >
                   {l.label}
                 </Link>
@@ -37,7 +37,7 @@ export default function ProtectedLayout({ children }: { children: React.ReactNod
             </div>
             <Link
               href="/sign-in"
-              className="text-xs text-[#787671] hover:text-[#37352f] transition-colors"
+              className="text-xs text-[#787671] dark:text-[#7a7773] hover:text-[#37352f] dark:hover:text-[#e0dedb] transition-colors"
             >
               Sign out
             </Link>

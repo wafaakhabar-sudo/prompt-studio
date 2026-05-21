@@ -76,17 +76,17 @@ export default function DropZone({ onFileSelect }: DropZoneProps) {
           "w-full max-w-md min-h-48 rounded-[12px] cursor-pointer",
           "border-2 border-dashed transition-colors duration-200",
           "select-none outline-none",
-          "focus-visible:ring-2 focus-visible:ring-[#5645d4] focus-visible:ring-offset-2 focus-visible:ring-offset-white",
+          "focus-visible:ring-2 focus-visible:ring-[#5645d4] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#111111]",
           isDragging
-            ? "border-[#5645d4] bg-[#e6e0f5]/40"
-            : "border-[#e5e3df] bg-[#fafaf9] hover:border-[#c8c4be] hover:bg-[#f6f5f4]",
+            ? "border-[#5645d4] bg-[#e6e0f5]/40 dark:bg-[#1e1a30]/60"
+            : "border-[#e5e3df] dark:border-[#2a2827] bg-[#fafaf9] dark:bg-[#161616] hover:border-[#c8c4be] dark:hover:border-[#3a3835] hover:bg-[#f6f5f4] dark:hover:bg-[#1a1a1a]",
         ].join(" ")}
       >
         {/* Upload icon */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
           className={`w-10 h-10 transition-colors duration-200 ${
-            isDragging ? "text-[#5645d4]" : "text-[#a4a097]"
+            isDragging ? "text-[#5645d4]" : "text-[#a4a097] dark:text-[#5d5a57]"
           }`}
           fill="none"
           viewBox="0 0 24 24"
@@ -104,12 +104,12 @@ export default function DropZone({ onFileSelect }: DropZoneProps) {
         <div className="text-center px-4">
           <p
             className={`text-sm font-medium transition-colors duration-200 ${
-              isDragging ? "text-[#5645d4]" : "text-[#37352f]"
+              isDragging ? "text-[#5645d4]" : "text-[#37352f] dark:text-[#e0dedb]"
             }`}
           >
             Drop your art image here or click to upload
           </p>
-          <p className="mt-1 text-xs text-[#a4a097]">JPG, PNG, WebP — max 5 MB</p>
+          <p className="mt-1 text-xs text-[#a4a097] dark:text-[#5d5a57]">JPG, PNG, WebP — max 5 MB</p>
         </div>
       </div>
 

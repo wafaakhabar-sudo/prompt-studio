@@ -1,11 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { createClient } from "@/lib/supabase/client";
+import { LoadingSpinner } from "@/components/ui/LoadingSpinner";
 
 export default function SignUpPage() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const router = useRouter();
 
   function update(field: keyof typeof form, val: string) {
     setForm((f) => ({ ...f, [field]: val }));
@@ -14,9 +20,38 @@ export default function SignUpPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
-    // TODO: wire up auth provider
-    await new Promise((r) => setTimeout(r, 1000));
-    setLoading(false);
+    setError(null);
+    setMessage(null);
+
+    const supabase = createClient();
+    const { data, error } = await supabase.auth.signUp({
+      email: form.email,
+      password: form.password,
+      options: {
+        data: { full_name: form.name },
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
+      },
+    });
+
+    if (error) {
+      setError(error.message);
+      setLoading(false);
+    } else if (data.session) {
+      // Email confirmation is OFF — user is logged in immediately
+      router.push("/dashboard");
+    } else {
+      // Email confirmation is ON — session is null until confirmed
+      setMessage("Check your email to confirm your account, then sign in.");
+      setLoading(false);
+    }
+  }
+
+  async function handleGoogleSignUp() {
+    const supabase = createClient();
+    await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/auth/callback` },
+    });
   }
 
   const inputClass =
@@ -35,6 +70,7 @@ export default function SignUpPage() {
         {/* OAuth */}
         <button
           type="button"
+          onClick={handleGoogleSignUp}
           className="w-full h-[44px] flex items-center justify-center gap-3 border border-[#c8c4be] dark:border-[#3a3835] hover:bg-[#f6f5f4] dark:hover:bg-[#1e1c1a] text-[#1a1a1a] dark:text-[#f0eeec] rounded-[8px] text-sm font-medium transition-colors mb-5"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
@@ -102,11 +138,19 @@ export default function SignUpPage() {
             />
           </div>
 
+          {error && (
+            <p className="text-red-500 text-sm text-center">{error}</p>
+          )}
+          {message && (
+            <p className="text-green-600 dark:text-green-400 text-sm text-center">{message}</p>
+          )}
+
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-[44px] bg-[#5645d4] hover:bg-[#4534b3] text-white rounded-[8px] font-medium text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full h-[44px] bg-[#5645d4] hover:bg-[#4534b3] text-white rounded-[8px] font-medium text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
+            {loading && <LoadingSpinner size={14} />}
             {loading ? "Creating account…" : "Create Free Account"}
           </button>
         </form>

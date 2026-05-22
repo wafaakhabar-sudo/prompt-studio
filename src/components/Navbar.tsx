@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { href: "/gallery", label: "Gallery" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/studio", label: "Studio" },
 ];
 
 function SunIcon({ className }: { className?: string }) {

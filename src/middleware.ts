@@ -1,23 +1,49 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { createServerClient } from "@supabase/ssr";
+import { NextResponse, type NextRequest } from "next/server";
 
-/**
- * Protects /dashboard, /studio, and /history.
- * Replace the session check below with your auth provider's token/cookie
- * verification (e.g. NextAuth, Clerk, Lucia, custom JWT).
- */
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
+  let supabaseResponse = NextResponse.next({ request });
+
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value }) =>
+            request.cookies.set(name, value)
+          );
+          supabaseResponse = NextResponse.next({ request });
+          cookiesToSet.forEach(({ name, value, options }) =>
+            supabaseResponse.cookies.set(name, value, options)
+          );
+        },
+      },
+    }
+  );
+
+  // Refresh session if expired — must be called before any redirect logic
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
   const { pathname } = request.nextUrl;
 
-  // TODO: replace with real session check
-  // const session = request.cookies.get("session")?.value;
-  // if (!session) {
-  //   return NextResponse.redirect(new URL("/sign-in", request.url));
-  // }
+  if (
+    !user &&
+    (pathname.startsWith("/dashboard") || pathname.startsWith("/history"))
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/sign-in";
+    return NextResponse.redirect(url);
+  }
 
-  return NextResponse.next();
+  return supabaseResponse;
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/studio/:path*", "/history/:path*"],
+  matcher: ["/dashboard/:path*", "/history/:path*", "/studio/:path*"],
 };

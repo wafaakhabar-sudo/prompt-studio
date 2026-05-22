@@ -1,23 +1,19 @@
 import Link from "next/link";
-import { ArcGalleryHero } from "@/components/ui/arc-gallery-hero-component";
+import { ImageCarouselHero } from "@/components/ui/ai-image-generator-hero";
 
 export const metadata = {
   title: "Gallery — Prompt Studio",
 };
 
-const GALLERY_IMAGES = [
-  'https://images.unsplash.com/photo-1755004609214-c252674df1ca?q=80&w=400&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1750218537952-0ae056c7f53a?q=80&w=400&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1755038995605-038a7345658f?q=80&w=400&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1546238232-20216dec9f72?q=80&w=400&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=400&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1433086966358-54859d0ed716?q=80&w=400&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1753724223372-9a1df8eb5212?q=80&w=400&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1754079132860-5b37dab49daa?q=80&w=400&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=400&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1754079132962-2f6c62f14d33?q=80&w=400&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1754764987594-2236e7736115?q=80&w=400&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1755048796967-75a82d214846?q=80&w=400&auto=format&fit=crop',
+const HERO_IMAGES = [
+  { id: "1", src: "https://images.unsplash.com/photo-1684369176170-463e84248b70?w=400&auto=format&fit=crop&q=60", alt: "AI generated art", rotation: -15 },
+  { id: "2", src: "https://images.unsplash.com/photo-1677269465314-d5d2247a0b0c?w=400&auto=format&fit=crop&q=60", alt: "Abstract digital art", rotation: -8 },
+  { id: "3", src: "https://images.unsplash.com/photo-1524673360092-e07b7ae58845?w=400&auto=format&fit=crop&q=60", alt: "Futuristic cityscape", rotation: 5 },
+  { id: "4", src: "https://images.unsplash.com/photo-1546238232-20216dec9f72?w=400&auto=format&fit=crop&q=60", alt: "Nature photography", rotation: 12 },
+  { id: "5", src: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&auto=format&fit=crop&q=60", alt: "Music and lights", rotation: -12 },
+  { id: "6", src: "https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=400&auto=format&fit=crop&q=60", alt: "Mountain waterfall", rotation: 8 },
+  { id: "7", src: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&auto=format&fit=crop&q=60", alt: "Cute dog portrait", rotation: -5 },
+  { id: "8", src: "https://images.unsplash.com/photo-1755004609214-c252674df1ca?w=400&auto=format&fit=crop&q=60", alt: "Artistic landscape", rotation: 10 },
 ];
 
 const SAMPLES = [
@@ -92,8 +88,20 @@ const STYLES = ["All", "Photorealistic", "Oil Painting", "Anime", "3D Render", "
 export default function GalleryPage() {
   return (
     <div className="bg-white dark:bg-[#111111] min-h-screen">
-      {/* Arc Gallery Hero */}
-      <ArcGalleryHero images={GALLERY_IMAGES} />
+      {/* Image Carousel Hero */}
+      <ImageCarouselHero
+        title="Create Stunning AI Generated Photos Instantly"
+        subtitle="AI Photo Generation"
+        description="Transform your ideas into breathtaking visuals — upload any image and get a copy-ready prompt in seconds."
+        ctaText="Open Studio"
+        ctaHref="/studio"
+        images={HERO_IMAGES}
+        features={[
+          { title: "Realistic Results", description: "Prompts that produce professionally crafted photos every time." },
+          { title: "Fast Generation", description: "Turn ideas into images in under 5 seconds." },
+          { title: "Diverse Styles", description: "Photorealistic, anime, oil painting, and more." },
+        ]}
+      />
 
       {/* Style filter */}
       <section className="px-5 py-6 border-b border-[#e5e3df] dark:border-[#2a2827] bg-[#f6f5f4] dark:bg-[#1a1a1a]">

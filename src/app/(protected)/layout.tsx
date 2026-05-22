@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { UserMenu } from "./components/UserMenu";
 
 const APP_NAV = [
   { href: "/dashboard", label: "Dashboard" },
@@ -30,18 +31,7 @@ export default function ProtectedLayout({ children }: { children: React.ReactNod
             </nav>
           </div>
 
-          <div className="flex items-center gap-3">
-            {/* Avatar placeholder */}
-            <div className="h-8 w-8 rounded-full bg-[#5645d4] flex items-center justify-center text-[11px] font-semibold text-white select-none">
-              U
-            </div>
-            <Link
-              href="/sign-in"
-              className="text-xs text-[#787671] dark:text-[#7a7773] hover:text-[#37352f] dark:hover:text-[#e0dedb] transition-colors"
-            >
-              Sign out
-            </Link>
-          </div>
+          <UserMenu />
         </div>
       </header>
 

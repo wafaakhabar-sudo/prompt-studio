@@ -58,26 +58,26 @@ export const ArcGalleryHero: React.FC<ArcGalleryHeroProps> = ({
         className="relative mx-auto"
         style={{
           width: '100%',
-          height: dimensions.radius * 1.2,
+          height: `${Math.round(dimensions.radius * 1.2)}px`,
         }}
       >
         <div className="absolute left-1/2 bottom-0 -translate-x-1/2">
           {images.map((src, i) => {
             const angle = startAngle + step * i;
             const angleRad = (angle * Math.PI) / 180;
-            const x = Math.cos(angleRad) * dimensions.radius;
-            const y = Math.sin(angleRad) * dimensions.radius;
+            const x = Math.round(Math.cos(angleRad) * dimensions.radius);
+            const y = Math.round(Math.sin(angleRad) * dimensions.radius);
 
             return (
               <div
                 key={i}
                 className="absolute opacity-0 animate-fade-in-up"
                 style={{
-                  width: dimensions.cardSize,
-                  height: dimensions.cardSize,
+                  width: `${dimensions.cardSize}px`,
+                  height: `${dimensions.cardSize}px`,
                   left: `calc(50% + ${x}px)`,
                   bottom: `${y}px`,
-                  transform: `translate(-50%, 50%)`,
+                  transform: 'translate(-50%, 50%)',
                   animationDelay: `${i * 100}ms`,
                   animationFillMode: 'forwards',
                   zIndex: count - i,
